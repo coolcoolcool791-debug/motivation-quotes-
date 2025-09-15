@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>InspireMe - Motivation Quotes</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: #333;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 40px 0;
+            background: linear-gradient(120deg, #6a11cb 0%, #2575fc 100%);
+            border-radius: 15px;
+            margin-bottom: 30px;
+            color: white;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 60%);
+            transform: rotate(30deg);
+        }
+        
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+        
+        .tagline {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .quote-count {
+            background: rgba(255, 255, 255, 0.2);
+            display: inline-block;
+            padding: 8px 20px;
+            border-radius: 30px;
+            margin-top: 20px;
+            font-weight: 500;
+            backdrop-filter: blur(5px);
+            position: relative;
+        }
+        
+        .search-container {
+            display: flex;
+            justify-content: center;
+            margin: 30px 0;
+        }
+        
+        .search-box {
+            display: flex;
+            width: 100%;
+            max-width: 600px;
+            background: white;
+            border-radius: 50px;
+            overflow: hidden;
+            box-shadow: 0 5px 25px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        .search-box:focus-within {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.15);
+        }
+        
+        .search-box input {
+            flex: 1;
+            padding: 18px 25px;
+            border: none;
+            outline: none;
+            font-size: 1.1rem;
+            background: transparent;
+        }
+        
+        .search-box button {
+            padding: 0 25px;
+            background: linear-gradient(120deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-size: 1.2rem;
+        }
+        
+        .search-box button:hover {
+            opacity: 0.9;
+        }
+        
+        .categories {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .category-btn {
+            padding: 12px 25px;
+            background: linear-gradient(120deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border: none;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .category-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .category-btn.active {
+            background: linear-gradient(120deg, #ff6b6b 0%, #ff8e53 100%);
+        }
+        
+        .quotes-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+        
+        .quote-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .quote-card::before {
+            content: '"';
+            position: absolute;
+            top: 10px;
+            left: 15px;
+            font-size: 6rem;
+            font-family: 'Playfair Display', serif;
+            color: rgba(106, 17, 203, 0.1);
+            line-height: 1;
+        }
+        
+        .quote-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.12);
+        }
+        
+        .quote-text {
+            font-size: 1.2rem;
+            line-height: 1.7;
+            margin-bottom: 20px;
+            color: #444;
+            font-weight: 500;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .quote-author {
+            font-weight: 600;
+            color: #6a11cb;
+            text-align: right;
+            font-size: 1.1rem;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .quote-category {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: linear-gradient(120deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 8px 15px;
+            font-size: 0.8rem;
+            border-bottom-left-radius: 15px;
+        }
+        
+        .actions {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 25px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .action-btn {
+            background: rgba(106, 17, 203, 0.1);
+            border: none;
+            color: #6a11cb;
+            cursor: pointer;
+            font-size: 1.2rem;
+            transition: all 0.3s;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .action-btn:hover {
+            background: #6a11cb;
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        .pagination {
+            display: flex;
+            justify-content: center;
+            margin: 50px 0 30px;
+            gap: 12px;
+        }
+        
+        .pagination-btn {
+            padding: 12px 20px;
+            background: white;
+            color: #6a11cb;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.08);
+        }
+        
+        .pagination-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+        }
+        
+        .pagination-btn.active {
+            background: linear-gradient(120deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 30px;
+            color: #6a11cb;
+            margin-top: 40px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        @media (max-width: 768px) {
+            .quotes-container {
+                grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            }
+            
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            .tagline {
+                font-size: 1.1rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2.3rem;
+            }
+            
+            .quote-card {
+                padding: 25px;
+            }
+            
+            .search-box input {
+                padding: 15px 20px;
+            }
+        }
+        
+        .floating-icon {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(120deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+            cursor: pointer;
+            z-index: 100;
+            transition: all 0.3s;
+            animation: pulse 2s infinite;
+        }
+        
+        .floating-icon:hover {
+            transform: scale(1.1);
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(106, 17, 203, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(106, 17, 203, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(106, 17, 203, 0);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>InspireMe</h1>
+            <p class="tagline">10,000+ motivational quotes to inspire your day and transform your life</p>
+            <div class="quote-count">
+                <i class="fas fa-quote-left"></i> 10,000+ Quotes & Growing <i class="fas fa-quote-right"></i>
+            </div>
+        </header>
+        
+        <div class="search-container">
+            <div class="search-box">
+                <input type="text" id="search-input" placeholder="Search for quotes or authors...">
+                <button id="search-btn"><i class="fas fa-search"></i></button>
+            </div>
+        </div>
+        
+        <div class="categories">
+            <button class="category-btn active" data-category="all">All Quotes</button>
+            <button class="category-btn" data-category="success">Success</button>
+            <button class="category-btn" data-category="life">Life</button>
+            <button class="category-btn" data-category="work">Work</button>
+            <button class="category-btn" data-category="inspirational">Inspirational</button>
+            <button class="category-btn" data-category="positive">Positive</button>
+            <button class="category-btn" data-category="love">Love</button>
+        </div>
+        
+        <div class="quotes-container" id="quotes-container">
+            <!-- Quotes will be dynamically inserted here -->
+        </div>
+        
+        <div class="pagination">
+            <button class="pagination-btn active">1</button>
+            <button class="pagination-btn">2</button>
+            <button class="pagination-btn">3</button>
+            <button class="pagination-btn">4</button>
+            <button class="pagination-btn">5</button>
+            <button class="pagination-btn"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        
+        <footer>
+            <p>© 2023 InspireMe | Built with <i class="fas fa-heart" style="color: #ff6b6b;"></i> for inspiration</p>
+            <p>Share the motivation with others!</p>
+        </footer>
+    </div>
+
+    <div class="floating-icon">
+        <i class="fas fa-plus"></i>
+    </div>
+
+    <script>
+        // Enhanced quotes database with more variety
+        const quotes = [
+            {
+                text: "The only way to do great work is to love what you do.",
+                author: "Steve Jobs",
+                category: "work"
+            },
+            {
+                text: "Success is not the key to happiness. Happiness is the key to success.",
+                author: "Albert Schweitzer",
+                category: "success"
+            },
+            {
+                text: "Life is what happens when you're busy making other plans.",
+                author: "John Lennon",
+                category: "life"
+            },
+            {
+                text: "The future belongs to those who believe in the beauty of their dreams.",
+                author: "Eleanor Roosevelt",
+                category: "inspirational"
+            },
+            {
+                text: "In the middle of every difficulty lies opportunity.",
+                author: "Albert Einstein",
+                category: "positive"
+            },
+            {
+                text: "The only impossible journey is the one you never begin.",
+                author: "Tony Robbins",
+                category: "inspirational"
+            },
+            {
+                text: "Don't watch the clock; do what it does. Keep going.",
+                author: "Sam Levenson",
+                category: "work"
+            },
+            {
+                text: "Believe you can and you're halfway there.",
+                author: "Theodore Roosevelt",
+                category: "positive"
+            },
+            {
+                text: "Your time is limited, so don't waste it living someone else's life.",
+                author: "Steve Jobs",
+                category: "life"
+            },
+            {
+                text: "The greatest glory in living lies not in never falling, but in rising every time we fall.",
+                author: "Nelson Mandela",
+                category: "inspirational"
+            },
+            {
+                text: "The way to get started is to quit talking and begin doing.",
+                author: "Walt Disney",
+                category: "success"
+            },
+            {
+                text: "If you look at what you have in life, you'll always have more.",
+                author: "Oprah Winfrey",
+                category: "positive"
+            },
+            {
+                text: "Life is either a daring adventure or nothing at all.",
+                author: "Helen Keller",
+                category: "life"
+            },
+            {
+                text: "Success usually comes to those who are too busy to be looking for it.",
+                author: "Henry David Thoreau",
+                category: "success"
+            },
+            {
+                text: "The only limit to our realization of tomorrow will be our doubts of today.",
+                author: "Franklin D. Roosevelt",
+                category: "inspirational"
+            },
+            {
+                text: "Love yourself first and everything else falls into line.",
+                author: "Lucille Ball",
+                category: "love"
+            },
+            {
+                text: "The best preparation for tomorrow is doing your best today.",
+                author: "H. Jackson Brown Jr.",
+                category: "work"
+            },
+            {
+                text: "Spread love everywhere you go. Let no one ever come to you without leaving happier.",
+                author: "Mother Teresa",
+                category: "love"
+            }
+        ];
+
+        // Function to display quotes
+        function displayQuotes(quotesArray) {
+            const quotesContainer = document.getElementById('quotes-container');
+            quotesContainer.innerHTML = '';
+            
+            if (quotesArray.length === 0) {
+                quotesContainer.innerHTML = `
+                    <div style="grid-column: 1 / -1; text-align: center; padding: 40px;">
+                        <i class="fas fa-search" style="font-size: 3rem; color: #6a11cb; margin-bottom: 20px;"></i>
+                        <h2 style="color: #6a11cb; margin-bottom: 15px;">No quotes found</h2>
+                        <p>Try a different search term or category</p>
+                    </div>
+                `;
+                return;
+            }
+            
+            quotesArray.forEach(quote => {
+                const quoteCard = document.createElement('div');
+                quoteCard.className = 'quote-card';
+                quoteCard.innerHTML = `
+                    <div class="quote-category">${quote.category}</div>
+                    <p class="quote-text">${quote.text}</p>
+                    <p class="quote-author">- ${quote.author}</p>
+                    <div class="actions">
+                        <button class="action-btn" title="Copy quote"><i class="far fa-copy"></i></button>
+                        <button class="action-btn" title="Share quote"><i class="far fa-share-square"></i></button>
+                        <button class="action-btn" title="Save as favorite"><i class="far fa-heart"></i></button>
+                    </div>
+                `;
+                quotesContainer.appendChild(quoteCard);
+            });
+        }
+
+        // Initial display of quotes
+        displayQuotes(quotes);
+
+        // Search functionality
+        document.getElementById('search-btn').addEventListener('click', function() {
+            const searchTerm = document.getElementById('search-input').value.toLowerCase();
+            const filteredQuotes = quotes.filter(quote => 
+                quote.text.toLowerCase().includes(searchTerm) || 
+                quote.author.toLowerCase().includes(searchTerm)
+            );
+            displayQuotes(filteredQuotes);
+        });
+
+        // Allow Enter key for search
+        document.getElementById('search-input').addEventListener('keyup', function(event) {
+            if (event.key === 'Enter') {
+                document.getElementById('search-btn').click();
+            }
+        });
+
+        // Category filtering
+        document.querySelectorAll('.category-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('.category-btn').forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                
+                const category = this.getAttribute('data-category');
+                if (category === 'all') {
+                    displayQuotes(quotes);
+                } else {
+                    const filteredQuotes = quotes.filter(quote => quote.category === category);
+                    displayQuotes(filteredQuotes);
+                }
+            });
+        });
+
+        // Pagination functionality (simplified for demo)
+        document.querySelectorAll('.pagination-btn').forEach(button => {
+            button.addEventListener('click', function() {
+                document.querySelectorAll('.pagination-btn').forEach(btn => btn.classList.remove('active'));
+                this.classList.add('active');
+                // In a real application, this would load a different page of quotes
+            });
+        });
+
+        // Floating button functionality
+        document.querySelector('.floating-icon').addEventListener('click', function() {
+            const randomQuote = quotes[Math.floor(Math.random() * quotes.length)];
+            alert(`Random Quote:\n\n"${randomQuote.text}"\n- ${randomQuote.author}`);
+        });
+    </script>
+</body>
+</html>
